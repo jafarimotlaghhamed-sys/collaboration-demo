@@ -1,0 +1,38 @@
+name: Review Bot
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull Request Number
+        required: true
+        default: "4"
+      review_type:
+        description: Review Type
+        type: choice
+        options:
+          - REQUEST_CHANGES
+          - APPROVE
+          - COMMENT
+      message:
+        description: Review Message
+        required: true
+
+permissions:
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Submit Review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ inputs.pr_number }}
+          REVIEW_TYPE: ${{ inputs.review_type }}
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          gh api --method POST \
+            "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/reviews" \
+            -f event="$REVIEW_TYPE" \
+            -f body="$MESSAGE"
