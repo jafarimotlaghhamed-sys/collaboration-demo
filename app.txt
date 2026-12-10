@@ -1,5 +1,5 @@
 Collaboration Demo Project
-Version 1.0
+Version 1.1
 
 Feature Description:
 This project demonstrates team collaboration using Git and GitHub.
